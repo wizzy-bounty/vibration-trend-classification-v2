@@ -90,6 +90,8 @@ def solve(t, v):
     while j >= 0 and Y[j] > b0 + TT: j -= 1
     if 2 <= m - 1 - j <= 5 and j >= 0 and T[-1] - (T[j] + T[j + 1]) / 2 < 7: return "insufficient_data", None
     return "no_change", None
+def write_entry(do, f, lab, on):
+    with open(os.path.join(do, f[:-3] + ".out"), "w", encoding="utf-8") as fh: fh.write(json.dumps({"label": lab, "onset_time": on}) + "\n")
 def main():
     di = os.environ.get("MAKEFUN_INPUT_DIR", "/input"); do = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
     os.makedirs(do, exist_ok=True)
@@ -97,5 +99,5 @@ def main():
         if not f.endswith(".in"): continue
         with open(os.path.join(di, f), encoding="utf-8") as fh: d = json.load(fh)
         lab, on = solve(d["timestamps"], d["values"])
-        with open(os.path.join(do, f[:-3] + ".out"), "w", encoding="utf-8") as fh: fh.write(json.dumps({"label": lab, "onset_time": on}) + "\n")
+        write_entry(do, f, lab, on)
 if __name__ == "__main__": main()
